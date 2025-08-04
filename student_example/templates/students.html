@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Students - P11 Student Example Bugs</title>
+    <!-- Bootstrap CSS -->
+    <link href="/static/css/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="/static/css/bootstrap/umd/popper.js"></script>
+    <script src="/static/css/bootstrap/js/bootstrap.min.js"></script>
+    <link href="/static/css/bootstrap/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container">
+        <br />
+        <h3>All Students</h3>
+        <br />
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% if students %}
+            <table class='table table-striped table-hover'>
+                <tr>
+                    <th>First Name</th>
+                    <!-- Bug 2: Family Name Header is spelled incorrectly -->
+                    <th>Faly Name</th>
+                    <!-- Correction: <th>Family Name</th> -->
+                    <th>Birth Date</th>
+                    <th>Action</th>
+                </tr>
+                {% for student in students %}
+                    <tr>
+                        <td>{{ student.first_name }}</td>
+                        <td>{{ student.family_name }}</td>
+                        <td>{{ student.dob.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <!-- Bug 3: Edit Link is throwing an exception -->
+                            <a href="{{ url_for('student.student_edit', id=254) }}">Edit</a>
+                            <!-- Correction: <a href="{{ url_for('student.student_edit', id=student.student_id) }}">Edit</a> -->
+                            |
+                            <a href="{{ url_for('student.student_delete', id=student.student_id) }}" 
+                               onclick="return confirm('Delete Student {{ student.first_name }}')">Delete</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p class="alert alert-danger">No Students found.</p>
+        {% endif %}
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

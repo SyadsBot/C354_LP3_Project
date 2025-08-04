@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - P11 Student Example Bugs</title>
+    <!-- Bootstrap CSS -->
+    <link href="/static/css/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="/static/css/bootstrap/umd/popper.js"></script>
+    <script src="/static/css/bootstrap/js/bootstrap.min.js"></script>
+    <link href="/static/css/bootstrap/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container">
+        <div class="my-3">
+            <h2>New Student</h2>
+        </div>
+        <form method="post" action="{{ url_for('student.student_add') }}">
+            <div class="col-md-4 mb-3 form-floating">
+                <input type="text" id="firstname" name="name1" class="form-control" />
+                <label for="firstname">First Name:</label>
+            </div>
+            <div class="col-md-4 mb-3 form-floating">
+                <input type="text" id="familyname" name="name2" class="form-control" />
+                <label for="familyname">Family Name:</label>
+            </div>
+            <div class="col-md-4 mb-3 form-floating">
+                <input type="date" id="dob" name="datebirth" class="form-control" placeholder="YYYY-MM-DD" />
+                <label for="dob">Date of Birth:</label>
+            </div>
+            <input type="submit" class="btn btn-primary" value="Create" />
+        </form>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>

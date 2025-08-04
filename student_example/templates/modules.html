@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Modules - P11 Student Example Bugs</title>
+    <!-- Bootstrap CSS -->
+    <link href="/static/css/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="/static/css/bootstrap/umd/popper.js"></script>
+    <script src="/static/css/bootstrap/js/bootstrap.min.js"></script>
+    <link href="/static/css/bootstrap/font/bootstrap-icons.min.css" rel="stylesheet" />
+</head>
+<body>
+    {% include 'navbar.html' %}
+    <div class="container">
+        <br/>
+        <h3>All Modules</h3>
+        <br/>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% if modules %}
+            <table class='table table-striped table-hover'>
+                <tr>
+                    <th>Name</th>
+                    <th>Action</th>
+                </tr>
+                {% for module in modules %}
+                    <tr>
+                        <td>{{ module.name }}</td>
+                        <td>
+                            <a href="{{ url_for('module.module_edit', module_id=module.module_id) }}">Edit</a>
+                            |
+                            <!-- Bug 5: Module Delete: Clicking delete will always delete the first module -->
+                            <a href="{{ url_for('module.module_delete', module_id=1) }}"
+                               onclick="return confirm('Delete Module [{{ module.name }}]')">Delete</a>
+                            <!-- Correction: <a href="{{ url_for('module.module_delete', module_id=module.module_id) }}"
+                               onclick="return confirm('Delete Module [{{ module.name }}]')">Delete</a> -->
+                        </td>
+                    </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p class="alert alert-danger">No Modules found.</p>
+        {% endif %}
+        <a href="{{ url_for('module.module_add') }}" class="btn btn-primary">Add New Module</a>
+    </div>
+    {% include 'footer.html' %}
+</body>
+</html>
